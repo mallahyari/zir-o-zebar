@@ -2,6 +2,8 @@
 
 **Paste Persian text and see its vowels.** Everything runs in your browser: no server, no account, and your text is never sent anywhere.
 
+![Typing in the page: the vowels appear, کند is read konad and then kond, and a tap corrects کرم from kerem to kerm](docs/demo.gif)
+
 [Try it](https://mallahyari.github.io/zir-o-zebar/#en) · [Install the fonts](#install-the-fonts) · [فارسی](README.fa.md)
 
 [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-ffc629?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/mehdiyari)
