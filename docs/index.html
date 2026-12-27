@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>زیر و زبر</title>
+<meta name="claude:search" content="Zir o Zebar: paste any Persian text and see how it is pronounced, with red vowel marks on the letters, small Latin letters under each word, or both. Two small neural networks run inside the page. Tap a word to choose another reading, then copy the result. The page is in Persian and English, in schoolbook saffron and white. Also known as a Persian diacritizer, harakat or erab tool, transliterator.">
+<meta name="description" content="متن فارسی را بچسبانید تا حرکت‌ها و کسره‌های اضافه‌اش را ببینید. Paste Persian text and see its vowels.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="زیر و زبر · Zir o Zebar">
+<meta property="og:description" content="متن فارسی با حرکت‌هایش. Persian with its vowels, in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mallahyari.github.io/zir-o-zebar/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc629'/%3E%3Cpath d='M9 11 23 6M9 27l14-5' stroke='%23cc2138' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Lexend;src:url(fonts/lexend-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Lexend;src:url(fonts/lexend-latin-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+100-2BA,U+1E00-1EFF}
+@font-face{font-family:Vazirmatn;src:url(fonts/vazirmatn-arabic.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+600-6FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Reader;src:url(fonts/reader.woff2) format("woff2")}
+@font-face{font-family:Rules;src:url(fonts/rules.woff2) format("woff2")}
+@font-face{font-family:RulesNight;src:url(fonts/rules-night.woff2) format("woff2")}
+@font-face{font-family:Night;src:url(fonts/reader-night.woff2) format("woff2")}
+:root{--f:Vazirmatn,Lexend,system-ui,sans-serif;color-scheme:light dark;--bg:light-dark(#fff,#17130f);--ink:light-dark(#231a12,#f7efe4);--soft:light-dark(#6d5c4b,#c4b29d);--line:light-dark(#dccdb8,#4a3d30);--top:light-dark(#ffc629,#4d3500);--red:light-dark(#cc2138,#ff8585);--on:light-dark(#fff,#2b0a0e);--pick:light-dark(#fff0c2,#463510);--up:light-dark(#cc2138,#e85a62);--down:light-dark(#1f6fc4,#3d8fe0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+header,main{padding-inline:max(4vw,16px)}
+header{background:var(--top);padding-block:24px 28px}
+header>*,main{max-width:1160px;margin-inline:auto}main{max-width:calc(1160px + 2*max(4vw,16px))}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin-block:0 8px;text-wrap:balance}
+h1{font:400 clamp(52px,9vw,92px)/1.35 Reader}h1[lang=en]{font:700 clamp(34px,5.4vw,56px)/1.1 Lexend,sans-serif}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+footer{margin-top:40px;padding-block:20px;border-top:2px solid var(--line)}a{color:inherit;text-underline-offset:3px}
+h2{font-size:22px;line-height:1.2;margin:48px 0 8px}
+p{margin-block:0 12px}.info p{max-width:66ch}header p{margin-block-end:16px}
+.fa{font-family:Reader,Vazirmatn,Tahoma,sans-serif;direction:rtl}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fa{font-family:Night,Vazirmatn,Tahoma,sans-serif}}:root[data-theme=dark] .fa{font-family:Night,Vazirmatn,Tahoma,sans-serif}
+textarea{display:block;width:100%;min-height:132px;max-height:50vh;border:2px solid var(--ink);border-radius:14px;background:var(--bg);color:var(--ink);padding:12px 16px;font-size:20px;line-height:1.9;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.ex{margin-block-start:12px}
+button,.row label{font:600 16px/1.2 var(--f);color:var(--ink);min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:22px;background:var(--bg);cursor:pointer}
+:is(button,textarea):focus-visible,label:has(:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.row label{position:relative;display:flex;align-items:center;border-color:var(--line)}
+.row input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.row label:has(:checked){background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.bar{padding-block:20px 12px;justify-content:space-between}
+.main{background:var(--red);border-color:var(--red);color:var(--on)}
+#out{border-block:2px solid var(--line);padding-block:20px;min-height:46vh;font-size:clamp(27px,3.7vw,36px);line-height:1.9}
+#out.big{font-size:clamp(36px,5.6vw,54px)}
+#out p{max-width:none;margin:0 0 .35em;display:flex;flex-wrap:wrap;column-gap:.3em;row-gap:.12em;align-items:flex-start}
+#out p:empty{height:.8em}
+.c{display:inline-flex;align-items:flex-start;max-width:100%}
+.w{all:unset;box-sizing:border-box;display:inline-flex;flex-direction:column;align-items:center;cursor:pointer;border-radius:8px;padding-inline:2px;max-width:100%}
+.w:hover{background:var(--pick)}.w:focus-visible{outline:3px solid var(--red)}.w[aria-expanded=true]{background:var(--pick)}
+.w .t{border-bottom:3px dotted transparent;line-height:1.85}
+.w.un .t{border-color:var(--soft)}.w.fix .t{border-bottom:3px solid var(--top)}
+.w i{direction:ltr;font:400 max(14px,.46em)/1.35 Lexend,sans-serif;color:var(--red);min-height:1.35em;white-space:nowrap}
+.v .w i{display:none}
+#panel{position:sticky;bottom:0;background:var(--pick);border:2px solid var(--ink);border-radius:16px 16px 0 0;padding:12px 16px 16px;margin-top:16px}
+#panel .row{margin-top:8px}#panel .fa{font-size:26px;line-height:1.6}#panel button{display:flex;gap:10px;align-items:center;padding-block:2px}
+#panel button[aria-pressed=true]{background:var(--ink);color:var(--bg)}#panel button[aria-pressed=true] .fa{font-family:Night,Vazirmatn,Tahoma,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #panel button[aria-pressed=true] .fa{font-family:Reader,Vazirmatn,Tahoma,sans-serif}}:root[data-theme=dark] #panel button[aria-pressed=true] .fa{font-family:Reader,Vazirmatn,Tahoma,sans-serif}
+#panel .top{justify-content:space-between;margin:0}
+small,.soft{color:var(--soft);font-size:15px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:48px}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;margin:12px 0}
+.bars b{height:18px;border-radius:4px;background:var(--red)}.bars b.o{background:var(--line)}
+.uses ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:14px}.uses h3{font-size:17px;line-height:1.35;margin:0 0 2px}.uses .big3{font-size:19px;margin:8px 0 14px;padding-block-end:8px;border-bottom:3px solid var(--top)}
+.uses textarea{min-height:0;margin:8px 0;font-family:Vazirmatn,sans-serif}#liveout{min-height:1.9em;overflow-wrap:anywhere}.uses>p{max-width:66ch;margin-top:16px}
+.get .dl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px;min-height:60px;margin:0 0 12px;padding:10px 18px;border-radius:14px;background:var(--red);color:var(--on);text-decoration:none}.get .dl strong{font-size:19px}.get .dl:hover{text-decoration:underline}.get .dl:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.get h3{font-size:17px;margin:0 0 8px}.get dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0 0 16px}.get dt{font-weight:700}.get dd{margin:0;overflow-wrap:anywhere}.get ul{margin:0;padding-inline-start:1.2em;max-width:72ch}.get li{margin-bottom:6px}.get li::marker{color:var(--red)}
+.how>p{max-width:66ch}
+.how figure{margin:20px 0 8px;border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+.how figure>.row{background:var(--top);padding:12px 16px}.how figure>.row button{font:400 19px/1.3 Reader,sans-serif}
+.how figure button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.how .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px 40px;padding:16px}
+.how h3{font-size:17px;line-height:1.3;margin:0 0 6px}.how .bars{grid-template-columns:auto minmax(0,1fr) 3.4em}.how .bars .fa{font-size:24px;line-height:1.7}
+.line{font-size:28px;line-height:1.9;margin:0 0 10px}
+.near .rules{font-family:Rules,Vazirmatn,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .near .rules{font-family:RulesNight,Vazirmatn,sans-serif}}:root[data-theme=dark] .near .rules{font-family:RulesNight,Vazirmatn,sans-serif}
+.net{display:block;width:100%;height:470px}.net text{direction:ltr;fill:var(--ink);font:15px var(--f)}.net .t{font-size:21px;font-family:Reader}.net .h{font-size:14px;fill:var(--soft)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .net .t{font-family:Night}}:root[data-theme=dark] .net .t{font-family:Night}
+.net .word{cursor:pointer}.net.some .e{opacity:.06}.net.some .e.on{opacity:1}
+.netbox{padding:16px 16px 0;border-bottom:2px solid var(--line)}.key{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0;padding:8px 0 14px;font-size:15px}.key span::before{content:"";display:inline-block;width:18px;height:4px;border-radius:2px;margin-inline-end:7px;vertical-align:middle;background:var(--c)}
+.how table{border-collapse:collapse;width:100%;margin:8px 0 0}.how :is(th,td){padding:9px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}.how thead th{border-bottom:2px solid var(--ink)}.how tbody th{font-weight:400;color:var(--soft)}.how td{font-weight:600;font-variant-numeric:tabular-nums}
+.curves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px 48px;margin-top:8px}.curves>div{position:relative}.curves svg{display:block;width:100%;height:230px;overflow:visible}.curves text{direction:ltr;fill:var(--soft);font:14px var(--f)}
+.tip{position:absolute;top:26px;background:var(--bg);border:2px solid var(--ink);border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.5;pointer-events:none;white-space:nowrap;z-index:2}
+details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.how ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px 48px;padding-inline-start:1.3em;margin:24px 0}:root[lang=fa] .how ol{list-style:persian}.how li::marker{font-weight:700;color:var(--red)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<div class="head"><h1 id="title" class="fa" data-en="Zir o Zebar">زیر و زِبَر</h1><button id="lang" lang="en">English</button></div>
+<p data-en="Paste any Persian text. The page looks at the whole sentence, adds the vowels that Persian leaves out, and never sends your text anywhere.">متن فارسی را این‌جا بگذارید. صفحه به کل جمله نگاه می‌کند و حرکت‌ها و کسره‌های اضافه را می‌گذارد. متن شما جایی فرستاده نمی‌شود.</p>
+<textarea id="text" class="fa" lang="fa" maxlength="20000" spellcheck="false" aria-label="متن فارسی شما" data-en-label="Your Persian text"></textarea>
+<div class="row ex" id="ex"></div>
+</header>
+<main>
+<div class="row bar">
+<div class="row" role="radiogroup" aria-label="نمایش" data-en-label="Show">
+<label><input type="radio" name="v" id="v-b" value="b" checked><span data-en="Both">هر دو</span></label>
+<label><input type="radio" name="v" id="v-v" value="v"><span data-en="Vowels">حرکت‌ها</span></label>
+<label><input type="radio" name="v" id="v-l" value="l"><span data-en="Latin">لاتین</span></label>
+<label><input type="checkbox" id="big"><span data-en="Large">درشت</span></label>
+</div>
+<div class="row"><button class="main" id="copy" data-en="Copy with vowels">کپی با حرکت‌ها</button><button id="copyl" data-en="Copy Latin">کپی لاتین</button></div>
+</div>
+<div id="out" class="fa" lang="fa"><p style="font:16px/1.5 var(--f)" id="load" role="status">…</p></div>
+<section id="panel" hidden aria-label="تغییر این واژه" data-en-label="Change this word"></section>
+<p class="soft" style="margin-top:12px"><span data-en="Dotted words are ones the page is less sure of. Tap any word to choose another reading.">زیر واژه‌هایی که صفحه از آن‌ها کمتر مطمئن است نقطه‌چین است. روی هر واژه بزنید تا خوانش دیگری انتخاب کنید.</span> <span id="said" role="status"></span></p>
+<div class="row"><button id="undo" hidden data-en="Undo last change">برگرداندن آخرین تغییر</button><button id="fixes" hidden data-en="Copy my changes">کپی تغییرهای من</button></div>
+<div class="info">
+<section>
+<h2 data-en="How often it is right">چقدر درست می‌خواند؟</h2>
+<p data-en="These numbers come from a test on 6,219 everyday sentences that were not used to train the program:">این عددها از آزمایش روی ۶۲۱۹ جمله‌ی روزمره به دست آمده‌اند که در آموزش برنامه به کار نرفته بودند:</p>
+<div class="bars" id="bars"></div>
+<p class="soft" data-en="The answers it was checked against were mostly made by another language model, so take these as a good estimate.">پاسخ‌های این آزمون را بیشتر یک مدل زبانی دیگر نوشته است؛ پس این عددها برآوردی خوب‌اند، نه دقیق.</p>
+</section>
+<section>
+<h2 data-en="What to watch for">حواستان به چه باشد؟</h2>
+<p data-en="Words with several readings are the hard part: کرم can be worm, cream or generosity. If you type one vowel yourself, as in کِرم, the page follows you.">واژه‌های چندخوانشی سخت‌ترند: «کرم» می‌تواند کِرم، کِرِم یا کَرَم باشد. اگر خودتان یک حرکت بگذارید، مثل «کِرم»، صفحه از شما پیروی می‌کند.</p>
+<p data-en="Rare words are worked out from their endings and are always dotted. Some names and foreign words stay bare; type their vowels and the page will use them.">واژه‌های کمیاب از روی پسوندشان خوانده می‌شوند و همیشه نقطه‌چین دارند. بعضی نام‌ها و واژه‌های خارجی بی‌حرکت می‌مانند؛ حرکتشان را خودتان بگذارید تا صفحه همان را بخواند.</p>
+</section>
+</div>
+<section class="uses" id="uses">
+<h2 data-en="What it is good for">به چه درد می‌خورد؟</h2>
+<div class="info">
+<div><h3 class="big3" data-en="With this page">با این صفحه</h3>
+<ul>
+<li><h3 data-en="A child learning Persian outside Iran">کودکی که خارج از ایران فارسی یاد می‌گیرد</h3><span data-en="Paste a story and let them read it with its vowels.">یک داستان را این‌جا بگذارید تا با حرکت‌هایش بخواند.</span></li>
+<li><h3 data-en="Someone new to Persian">کسی که تازه فارسی یاد می‌گیرد</h3><span data-en="The Latin letters under each word show how to say it.">حرف لاتین زیر هر واژه نشان می‌دهد چطور گفته می‌شود.</span></li>
+<li><h3 data-en="A teacher making a worksheet">معلمی که برگه‌ی تمرین می‌سازد</h3><span data-en="Press Copy with vowels and paste the text into Word or anywhere else.">«کپی با حرکت‌ها» را بزنید و متن را در Word یا هر برنامه‌ی دیگری بچسبانید.</span></li>
+<li><h3 data-en="A speaker or narrator">گوینده‌ای که متنی را بلند می‌خواند</h3><span data-en="Check the tricky words and the ezafes before recording.">پیش از ضبط، واژه‌های چندخوانشی و کسره‌های اضافه را ببینید.</span></li>
+<li><h3 data-en="Someone who speaks Persian but can't read the script">کسی که فارسی حرف می‌زند ولی خطش را نمی‌خواند</h3><span data-en="Copy Latin turns a message or song lyrics into Latin letters.">«کپی لاتین» یک پیام یا متن ترانه را با حرف لاتین می‌دهد.</span></li>
+</ul></div>
+<div><h3 class="big3" data-en="With the font">با فونت</h3>
+<ul>
+<li><h3 data-en="A story or language-learning site">سایت داستان یا آموزش زبان</h3><span data-en="The font draws the vowels itself, so nobody has to add them text by text.">فونت حرکت‌ها را خودش می‌کشد؛ لازم نیست متن‌ها را یکی‌یکی حرکت‌گذاری کنید.</span></li>
+<li><h3 data-en="Text that must stay plain">متنی که باید ساده بماند</h3><span data-en="The vowels are only drawn. Searching and copying still give the text without marks.">حرکت‌ها فقط دیده می‌شوند. جست‌وجو و کپی همان متن بی‌حرکت را می‌دهد.</span></li>
+<li><h3 data-en="Writing for a beginner">نوشتن برای نوآموز</h3><span data-en="In apps that support it, the vowels appear as you type, with no internet needed.">در برنامه‌هایی که از آن پشتیبانی کنند، همان‌طور که می‌نویسید حرکت‌ها دیده می‌شوند، بدون اینترنت.</span></li>
+</ul>
+<label for="live" data-en="Type here to try the font:">این‌جا بنویسید و فونت را امتحان کنید:</label>
+<textarea id="live" lang="fa" dir="rtl" rows="2" maxlength="500" spellcheck="false">کتاب خوب را خواندم. اینترنت خیلی کند است.</textarea>
+<p class="line rules" lang="fa" dir="rtl" id="liveout"></p>
+<p class="soft" data-en="The line above is drawn by the font alone, without the networks.">خط بالا را فقط فونت کشیده است، بدون شبکه‌ها.</p></div>
+</div>
+<p class="soft" data-en="About accuracy: for a schoolbook, or anything that will be printed, someone should read the text through first. We have not tested poetry or classical texts.">درباره‌ی دقت: برای کتاب درسی یا هر چیزی که چاپ می‌شود، پیش از چاپ یک نفر باید متن را بخواند. شعر و متن‌های کهن را آزمایش نکرده‌ایم.</p>
+</section>
+<section class="get" id="fonts">
+<h2 data-en="Download the fonts">دانلود فونت‌ها</h2>
+<div class="info">
+<div>
+<p data-en="Both are free, for personal and commercial use.">هر دو رایگان‌اند، برای استفاده‌ی شخصی و تجاری.</p>
+<a class="dl" id="dl-vowels" href="fonts/ZirOZebar-Regular.ttf" download><strong lang="en">Zir o Zebar</strong><span data-en="Vowels on the letters, 8 MB">حرکت‌ها روی حرف‌ها، ۸ مگابایت</span></a>
+<a class="dl" id="dl-latin" href="fonts/ZirOZebarLatin-Regular.ttf" download><strong lang="en">Zir o Zebar Latin</strong><span data-en="Latin letters under each word, 17 MB">حرف لاتین زیر هر واژه، ۱۷ مگابایت</span></a>
+</div>
+<div>
+<h3 data-en="How to install">چطور نصب کنم؟</h3>
+<dl>
+<dt data-en="Windows">ویندوز</dt><dd data-en="Right-click the file and choose Install.">روی فایل راست‌کلیک کنید و Install را بزنید.</dd>
+<dt data-en="Mac">مک</dt><dd data-en="Double-click the file and press Install.">روی فایل دوبار کلیک کنید و Install را بزنید.</dd>
+<dt data-en="Ubuntu">اوبونتو</dt><dd data-en="Put the file in ~/.local/share/fonts and run fc-cache -f.">فایل را در پوشه‌ی ‎~/.local/share/fonts بگذارید و fc-cache -f را اجرا کنید.</dd>
+</dl>
+</div>
+</div>
+<h3 data-en="Good to know">خوب است بدانید</h3>
+<ul>
+<li data-en="After installing, close and reopen your app, then choose Zir o Zebar or Zir o Zebar Latin.">بعد از نصب، برنامه را ببندید و دوباره باز کنید، سپس فونت Zir o Zebar یا Zir o Zebar Latin را انتخاب کنید.</li>
+<li data-en="Give the Latin font wide line spacing, about 2.5.">برای فونت لاتین فاصله‌ی خط‌ها را زیاد بگیرید، حدود ۲٫۵.</li>
+<li data-en="The fonts have been tested in browsers, but not yet in Word or LibreOffice. If Word shows no vowels, turn on Use Contextual Alternates under Font, Advanced.">فونت‌ها در مرورگرها آزمایش شده‌اند، ولی هنوز در Word و LibreOffice نه. اگر در Word حرکتی ندیدید، در Font ← Advanced گزینه‌ی Use Contextual Alternates را روشن کنید.</li>
+<li data-en="They don't work in Google Docs, which doesn't accept your own fonts.">در Google Docs کار نمی‌کنند، چون فونت شما را نمی‌پذیرد.</li>
+<li data-en="A font sees only the word next door. It shows fewer vowels inside Safari's text boxes, and where a line breaks between two words.">فونت فقط واژه‌ی کناری را می‌بیند. در کادرهای نوشتن Safari، و جایی که خط بین دو واژه می‌شکند، حرکت‌های کمتری نشان می‌دهد.</li>
+</ul>
+</section>
+<section class="how" id="how">
+<h2 data-en="How Zir o Zebar works">زیر و زبر چطور کار می‌کند؟</h2>
+<p data-en="Zir o Zebar comes in two forms: this page, where the networks run live, and a font, whose rules the networks wrote in advance and which works without them.">زیر و زبر دو شکل دارد: این صفحه، که شبکه‌ها همین‌جا در آن کار می‌کنند، و یک فونت، که شبکه‌ها قاعده‌هایش را از پیش نوشته‌اند و خودش بدون شبکه کار می‌کند.</p>
+<p data-en="An ordinary font only holds the shapes of the letters. Ours also holds about 70,000 rules that say which vowels to draw. Nobody wrote those rules by hand: two small neural networks did. A neural network is a program that isn't told the rules; it learns them from many examples.">فونت معمولی فقط شکل حرف‌ها را دارد. فونت ما حدود ۷۰ هزار قاعده هم دارد که می‌گویند کدام حرکت کشیده شود. این قاعده‌ها را کسی با دست ننوشته است؛ دو شبکه‌ی عصبی کوچک آن‌ها را ساخته‌اند. شبکه‌ی عصبی برنامه‌ای است که قاعده را به آن نمی‌گوییم؛ خودش از روی مثال‌های زیاد یاد می‌گیرد.</p>
+<figure id="fig">
+<div class="row" role="group" id="which" aria-label="شبکه" data-en-label="Network"><button type="button" id="net-word" data-en="Reading network">شبکه‌ی خوانش</button><button type="button" id="net-ezafe" data-en="Ezafe network">شبکه‌ی کسره‌ی اضافه</button></div>
+<div class="row" id="pickline" lang="fa" dir="rtl" style="padding-top:0"></div>
+<div class="netbox"><h3 id="nettitle"></h3><svg class="net" id="net" role="img"></svg>
+<p class="key"><span style="--c:var(--up)" data-en="pushes an answer up">پاسخ را بالا می‌برد</span><span style="--c:var(--down)" data-en="pushes it down">پایین می‌آورد</span><span style="--c:var(--soft)" data-en="what a word adds (thicker = more)">سهم هر واژه (پررنگ‌تر یعنی بیشتر)</span></p></div>
+<div class="two">
+<div><h3 data-en="How likely the network finds each answer">شبکه به هر پاسخ چقدر احتمال می‌دهد</h3><div class="bars" id="odds"></div></div>
+<div><h3 data-en="With the network, as on this page">با شبکه، مثل همین صفحه</h3><p class="line fa" lang="fa" id="bynet"></p>
+<h3 data-en="With the font alone, no program running">با فونت تنها، بدون هیچ برنامه‌ای</h3><p class="line rules" lang="fa" dir="rtl" id="byfont"></p></div>
+</div>
+</figure>
+<p class="soft" data-en="Choose a network and a sentence, and touch a word to see only its lines. Everything is worked out live: the lines are the network’s real numbers. The last line is ordinary text drawn by the font.">یک شبکه و یک جمله را انتخاب کنید و روی واژه‌ها بروید تا فقط خط‌های همان واژه را ببینید. همه‌چیز همین حالا حساب می‌شود و خط‌ها عددهای واقعی شبکه‌اند. خط آخر متن ساده‌ای است که فونت کشیده است.</p>
+<ol>
+<li><h3 data-en="Learning from examples">یاد گرفتن از مثال‌ها</h3><span data-en="We started with about 775,000 Persian sentences whose pronunciation was already marked. A much larger model of ours had marked about 313,000 of them, so the small networks learned partly from the big one. This is called distillation.">کار با حدود ۷۷۵ هزار جمله‌ی فارسی شروع شد که تلفظشان از پیش مشخص بود. حدود ۳۱۳ هزارتای آن‌ها را مدل بسیار بزرگ‌تر خودمان حرکت‌گذاری کرده بود؛ یعنی شبکه‌های کوچک بخشی از کار را از مدل بزرگ یاد گرفتند. به این کار «تقطیر» می‌گویند.</span></li>
+<li><h3 data-en="The first network picks the reading">شبکه‌ی اول خوانش را انتخاب می‌کند</h3><span data-en="For a word like کند it looks at up to six words on each side, turns them into 32 numbers, and uses those to give every known reading a score. The highest score wins. It practised on about 690,000 examples.">برای واژه‌ای مثل «کند»، تا شش واژه در هر طرف را نگاه می‌کند، آن‌ها را به ۳۲ عدد تبدیل می‌کند و با آن عددها به هر خوانش امتیاز می‌دهد. خوانشی که بیشترین امتیاز را دارد انتخاب می‌شود. این شبکه با حدود ۶۹۰ هزار مثال تمرین کرده است.</span></li>
+<li><h3 data-en="The second network finds the ezafe">شبکه‌ی دوم کسره‌ی اضافه را پیدا می‌کند</h3><span data-en="It asks one question about every word: is there an ezafe here? For کتاب in کتاب خوب را خواندم it says 98% yes; in کتاب را خواندم, almost zero. It practised on about 4.6 million examples.">درباره‌ی هر واژه یک سؤال می‌پرسد: این‌جا کسره‌ی اضافه هست؟ برای «کتاب» در «کتاب خوب را خواندم» می‌گوید ۹۸٪ بله و در «کتاب را خواندم» تقریباً صفر. این شبکه با حدود ۴٫۶ میلیون مثال تمرین کرده است.</span></li>
+<li><h3 data-en="From the networks into the font">از شبکه به فونت</h3><span data-en="A font can't do a network's arithmetic; it can only follow fixed rules. So the networks read all the training sentences, and wherever they were steadily sure about a word beside a certain neighbour, that became a rule: after بازی, draw کند as کُنَد. When you type, the font only looks up the rule. If there is none, the word stays bare.">فونت نمی‌تواند مثل شبکه حساب کند؛ فقط قاعده‌ی ثابت را اجرا می‌کند. پس شبکه‌ها همه‌ی جمله‌های آموزشی را خواندند و هرجا درباره‌ی واژه‌ای کنار یک همسایه تقریباً همیشه مطمئن بودند، آن را به قاعده تبدیل کردیم: بعد از «بازی»، «کند» را «کُنَد» بکش. وقتی می‌نویسید، فونت فقط قاعده را پیدا می‌کند. اگر قاعده‌ای نباشد، واژه بی‌حرکت می‌ماند.</span></li>
+</ol>
+<h2 data-en="The two networks in numbers">دو شبکه در یک نگاه</h2>
+<table><thead><tr><td></td><th scope="col" data-en="Reading network">شبکه‌ی خوانش</th><th scope="col" data-en="Ezafe network">شبکه‌ی کسره‌ی اضافه</th></tr></thead><tbody id="facts"></tbody></table>
+<h2 data-en="How they learned">چطور یاد گرفتند؟</h2>
+<p data-en="In every round a network goes through all its examples once. The line shows its error: lower is better. When the error on new sentences stops falling while the other keeps falling, the network has started to memorise. We kept the round marked with a ring.">در هر دور، شبکه همه‌ی مثال‌ها را یک بار می‌بیند. خط‌ها میزان خطا را نشان می‌دهند؛ پایین‌تر بهتر است. وقتی خطا روی جمله‌های تازه دیگر کم نمی‌شود ولی آن یکی هنوز کم می‌شود، شبکه دارد حفظ می‌کند. دوری را نگه داشتیم که دایره دارد.</p>
+<p class="key"><span style="--c:var(--up)" data-en="new sentences">جمله‌های تازه</span><span style="--c:var(--down)" data-en="training sentences">جمله‌های آموزشی</span></p>
+<div class="curves"><div><h3 data-en="Reading network">شبکه‌ی خوانش</h3><svg id="curve0" role="img"></svg></div><div><h3 data-en="Ezafe network">شبکه‌ی کسره‌ی اضافه</h3><svg id="curve1" role="img"></svg></div></div>
+<details><summary data-en="Show these numbers as a table">همین عددها در جدول</summary><table><thead id="lossh"></thead><tbody id="losses"></tbody></table></details>
+<h2 data-en="Why the page does better than the font">چرا صفحه از فونت بهتر است؟</h2>
+<p data-en="This page runs the networks themselves. The font only has the rules: it sees only the word next door, and finds 68% of the ezafes where the page finds 87%.">این صفحه خود شبکه‌ها را اجرا می‌کند، ولی فونت فقط قاعده‌ها را دارد: فونت فقط واژه‌ی کناری را می‌بیند و ۶۸٪ کسره‌های اضافه را پیدا می‌کند، ولی صفحه ۸۷٪ را.</p>
+</section>
+<footer class="soft"><span data-en="Free and open source.">رایگان و متن‌باز.</span> <a href="https://github.com/mallahyari/zir-o-zebar">GitHub</a> · <span data-en="By the maker of">از سازنده‌ی</span> <a href="https://mallahyari.github.io/ghalatyab/" data-en="Ghalatyab">غلط یاب</a></footer>
+</main>
+<script type="module">
+import {makeReader, vowelled, latin} from "./engine.js";
+const $ = id => document.getElementById(id), KEY = "zir-o-zebar-1";
+const EX = [
+  [["داستان", "A story"], "نیلوفر پشت پنجره نشسته بود و به باران نگاه می‌کرد. دلش می‌خواست در حیاط بازی کند، اما زمین خیس بود.\nبرادرش علی گفت: «بیا نقاشی بکشیم. من یک ابر می‌کشم، تو یک درخت بکش.»"],
+  [["گفت‌وگو", "A chat"], "سلام، خوبی؟ امشب میای خونه‌ی ما؟ مامانم قورمه‌سبزی درست کرده.\nآره حتماً میام، فقط یکم دیر می‌رسم. باید با مترو بیام."],
+  [["کتاب درسی", "A schoolbook"], "آب به سه شکل دیده می‌شود: جامد، مایع و گاز. وقتی آب گرم می‌شود، بخار می‌شود و به هوا می‌رود.\nگیاهان، جانوران و انسان‌ها برای زندگی به آب نیاز دارند."],
+  [["خبر", "The news"], "کتابخانه‌ی مرکزی شهر روز شنبه پس از دو سال بازسازی دوباره باز شد. مدیر کتابخانه گفت بیش از سی هزار جلد کتاب در این ساختمان نگهداری می‌شود."],
+];
+const BARS = [["واژه‌های درست", "Words read right", 96, 1], ["کسره‌های اضافه‌ی پیداشده", "Ezafes found", 87, 1], ["کسره‌های نشان‌داده‌ی درست", "Shown ezafes that are right", 93, 1]];
+// every text that the script writes: [Persian, English]
+const T = {
+  load: ["در حال آماده شدن…", "Getting ready…"], of: ["از حدود ۷ مگابایت", "of about 7 MB"], fail: ["صفحه کامل باز نشد. دوباره بازش کنید.", "The page didn't load fully. Open it again."],
+  empty: ["متن شما این‌جا دیده می‌شود.", "Your text will appear here."], done: ["بستن", "Done"], none: ["این واژه را نمی‌شناسم. حرکت‌هایش را در کادر بالا بگذارید.", "This word isn't in the list. Type its vowels in the box above."],
+  which: ["کدام خوانش درست است؟", "Which reading fits here?"], one: ["فقط یک خوانش می‌شناسم.", "Only one reading is known."], noez: ["برداشتن کسره‌ی اضافه", "Remove the ezafe (-e)"], ez: ["گذاشتن کسره‌ی اضافه", "Add an ezafe (-e)"],
+  blocked: ["مرورگر اجازه‌ی کپی نداد.", "Copying was blocked by the browser."], cv: ["با حرکت‌ها کپی شد.", "Copied with vowels."], cl: ["لاتین کپی شد.", "Latin copied."], cf: ["تغییرهای شما کپی شد.", "Your changes are copied."],
+};
+let en = location.hash === "#en";
+const t = k => T[k][+en], digits = n => (en ? String(n) : String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]).replace(".", "٫"));
+
+let state = {en: false, text: EX[0][1], view: "b", big: false, fixes: {}, order: []};
+try { state = {...state, ...JSON.parse(localStorage.getItem(KEY))}; } catch {}
+if (location.hash !== "#en" && state.en) en = true;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+let reader, lines = [], open = null, timer;
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const bare = tok => tok.parts.map(p => p.w).join("\u200c");
+const say = x => { $("said").textContent = x; };
+
+function apply(tok) {
+  const f = state.fixes[tok.key];
+  if (!f) return;
+  tok.fixed = true;
+  f.pick?.forEach((m, k) => { const r = tok.parts[k]?.r.findIndex(x => x.m === m); if (r >= 0) tok.parts[k].pick = r; });
+  if (f.ez !== undefined) tok.ez = f.ez;
+}
+
+function fill(b, tok) {
+  const unsure = !tok.fixed && tok.parts.some(p => !p.sure), la = latin(tok);
+  b.className = "w" + (unsure ? " un" : "") + (tok.fixed ? " fix" : "");
+  b.replaceChildren(el("span", "t", state.view === "l" ? bare(tok) : vowelled(tok)), el("i", "", la));
+}
+
+function draw() {
+  if (!reader) return;
+  $("out").className = `fa ${state.view}${state.big ? " big" : ""}`;
+  closePanel();
+  lines = state.text.split("\n").map(l => reader.read(l));
+  $("out").replaceChildren(...lines.map(line => {
+    const p = el("p");
+    let box = null;
+    for (const tok of line) {
+      if (tok.space) { box = null; continue; }
+      if (!box) p.append(box = el("span", "c"));
+      if (tok.other) { box.append(el("span", "", tok.other)); continue; }
+      apply(tok);
+      const b = el("button");
+      b.type = "button";
+      b.setAttribute("aria-expanded", "false");
+      b.onclick = () => (open?.b === b ? closePanel() : showPanel(b, tok));
+      fill(b, tok);
+      box.append(b);
+    }
+    return p;
+  }));
+  if (!state.text.trim()) $("out").replaceChildren(Object.assign(el("p", "soft", t("empty")), {style: "font:16px/1.5 var(--f)"}));
+  buttons();
+}
+const buttons = () => { const n = state.order.length; $("undo").hidden = $("fixes").hidden = !n; };
+
+function closePanel() { open?.b.setAttribute("aria-expanded", "false"); open = null; $("panel").hidden = true; }
+
+function change(tok, f) {
+  const old = state.fixes[tok.key];
+  state.order.push([tok.key, old || null]);
+  state.fixes[tok.key] = {...old, ...f, word: bare(tok)};
+  save();
+  const at = [...document.querySelectorAll(".w")].indexOf(open.b);
+  draw();
+  const b = document.querySelectorAll(".w")[at];
+  b?.click();
+}
+
+function showPanel(b, tok) {
+  closePanel();
+  open = {b, tok};
+  b.setAttribute("aria-expanded", "true");
+  const P = $("panel"), top = el("div", "row top"), x = el("button", "", t("done"));
+  const many = tok.parts.map((p, k) => [p, k]).filter(([p]) => p.r.length > 1);
+  const none = tok.parts.some(p => p.pick < 0);
+  top.append(el("strong", "", t(none ? "none" : many.length ? "which" : "one")), x);
+  x.onclick = () => { closePanel(); b.focus(); };
+  P.replaceChildren(top);
+  for (const [part, k] of many) {
+    const row = el("div", "row"), seen = new Set();
+    part.r.map((r, i) => [r, i]).sort((a, c) => part.p[c[1]] - part.p[a[1]] || a[1] - c[1]).forEach(([r, i]) => {
+      if (seen.has(r.la) && i !== part.pick || seen.size > 5) return;
+      seen.add(r.la);
+      const o = el("button");
+      o.type = "button";
+      o.setAttribute("aria-pressed", String(i === part.pick));
+      const s = el("span", "fa", vowelled({parts: [{...part, pick: i, open: false}], ez: false}));
+      s.lang = "fa";
+      o.append(s, el("span", "", r.la));
+      o.onclick = () => change(tok, {pick: tok.parts.map((p, j) => (j === k ? r.m : p.r[p.pick]?.m))});
+      row.append(o);
+    });
+    P.append(row);
+  }
+  if (!none && !tok.ownEz) {
+    const row = el("div", "row"), o = el("button", "", t(tok.ez ? "noez" : "ez"));
+    o.type = "button"; o.style.paddingBlock = "8px";
+    o.onclick = () => change(tok, {ez: !tok.ez});
+    row.append(o);
+    P.append(row);
+  }
+  P.hidden = false;
+}
+
+// the figure: sentences for each network, with the word it is about
+const FIG = {
+  word: [["می‌خواست بازی کند.", "کند"], ["اینترنت خیلی کند است.", "کند"], ["آن مرد خندید.", "مرد"], ["پدرش سال پیش مرد.", "مرد"], ["او میوه را از درخت کند.", "کند"]],
+  ezafe: [["کتاب خوب را خواندم.", "کتاب"], ["کتاب را خواندم.", "کتاب"], ["نیلوفر پشت پنجره نشست.", "پشت"], ["پدرش سال پیش مرد.", "سال"]],
+};
+let kind = "word", shown = 0;
+const pct = p => digits(Math.max(0.1, Math.min(99.9, p * 100)).toFixed(1)) + (en ? "%" : "٪");
+const NS = "http://www.w3.org/2000/svg";
+const svg = (tag, at, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text !== undefined) e.textContent = text; return e; };
+
+function figure() {
+  $("net-word").setAttribute("aria-pressed", String(kind === "word"));
+  $("net-ezafe").setAttribute("aria-pressed", String(kind === "ezafe"));
+  $("pickline").replaceChildren(...FIG[kind].map(([text], i) => { const b = el("button", "", text); b.type = "button"; b.id = "fig" + i; b.setAttribute("aria-pressed", String(i === shown)); b.onclick = () => { shown = i; figure(); $("fig" + i).focus({preventScroll: true}); }; return b; }));
+  const [text, word] = FIG[kind][shown];
+  $("byfont").textContent = text;
+  $("nettitle").textContent = kind === "word" ? (en ? `Which reading of ${word} fits here?` : `«${word}» این‌جا چطور خوانده می‌شود؟`) : en ? `Does ${word} take an ezafe here?` : `«${word}» این‌جا کسره‌ی اضافه دارد؟`;
+  if (!reader) return;
+  const line = reader.read(text), toks = line.filter(x => x.parts), parts = toks.flatMap(x => x.parts), at = parts.findIndex(x => x.w === word), part = parts[at], tok = toks.find(x => x.parts.includes(part));
+  $("bynet").textContent = line.map(x => x.space || x.other || vowelled(x)).join("");
+  const look = reader.look(parts.map(x => x.w), at, kind);
+  const say1 = (r, ez) => { const t = {parts: [{...part, r: [r], pick: 0, open: false}], ez}; return {fa: vowelled(t), la: latin(t)}; };
+  const answers = kind === "word"
+    ? look.out.map((push, i) => ({...say1(part.r[i], false), p: part.p[i], push})).sort((a, b) => b.p - a.p).filter((a, i) => i < 2 || a.p >= 0.0005)
+    : [{...say1(part.r[part.pick], true), p: tok.ezP, push: look.out[0]}, {...say1(part.r[part.pick], false), p: 1 - tok.ezP, push: look.out[0].map(v => -v)}];
+  $("odds").replaceChildren(...answers.flatMap((a, i) => {
+    const name = el("span"), fa = el("span", "fa", a.fa), track = el("span"), bar = el("b", a.p === Math.max(...answers.map(x => x.p)) ? "" : "o");
+    fa.lang = "fa";
+    name.append(fa, " " + a.la);
+    bar.style.cssText = `display:block;width:${Math.max(1, a.p * 100)}%`;
+    track.append(bar);
+    return [name, track, el("strong", "", pct(a.p))];
+  }));
+  wires(look, parts.map(x => x.w), at, answers);
+}
+
+let last;
+/** The network itself: words -> 32 inner numbers -> answers. Every line is a real number of the network. */
+function wires(...x) {
+  last = x;
+  const [look, ws, at, answers] = x, S = $("net"), w = S.clientWidth, h = 470;
+  if (!w) return;
+  const small = w < 620, X = v => (en ? v : w - v), side = small ? 78 : 170, x1 = X(side), xh = w / 2, x2 = X(w - side), top = 44, bottom = h - 18;
+  const spread = (n, i) => (n === 1 ? (top + bottom) / 2 : top + 24 + (i * (bottom - top - 48)) / (n - 1)), node = k => top + (k * (bottom - top)) / 31;
+  const outer = en ? "end" : "start", inner = en ? "start" : "end", big = Math.max(...look.from.flatMap(([, v]) => v.map(Math.abs)));
+  // only differences between the answers matter, so the common part of each number is taken away
+  const push = kind === "word" ? answers.map(a => a.push.map((v, k) => v - answers.reduce((s, b) => s + b.push[k], 0) / answers.length)) : answers.map(a => a.push);
+  const most = Math.max(1e-9, ...push.flat().map(Math.abs)), els = [];
+  const wire = (xa, ya, xb, yb, v, color) => { const m = (xa + xb) / 2; return svg("path", {d: `M${xa} ${ya}C${m} ${ya} ${m} ${yb} ${xb} ${yb}`, fill: "none", stroke: color, "stroke-width": (0.5 + 2.5 * v).toFixed(2), "stroke-opacity": (0.08 + 0.8 * v).toFixed(2)}); };
+  const gap = en ? 8 : -8;
+  look.from.forEach(([, v], i) => { const g = svg("g", {class: "e", "data-i": i}); v.forEach((a, k) => { const s = Math.abs(a) / big; if (s > 0.12) g.append(wire(x1 + gap, spread(look.from.length, i), xh - gap, node(k), s, "var(--soft)")); }); els.push(g); });
+  push.forEach((v, i) => v.forEach((a, k) => { const s = Math.abs(a) / most; if (s > 0.06) els.push(wire(xh + gap, node(k), x2 - gap, spread(answers.length, i), s, a > 0 ? "var(--up)" : "var(--down)")); }));
+  look.inner.forEach((v, k) => {
+    const c = svg("circle", {cx: xh, cy: node(k), r: 5.5, fill: v > 0 ? "var(--up)" : "var(--down)", "fill-opacity": Math.abs(v).toFixed(2), stroke: "var(--ink)", "stroke-width": 1});
+    c.append(svg("title", {}, digits((v > 0 ? "+" : "−") + Math.abs(v).toFixed(2))));
+    els.push(svg("circle", {cx: xh, cy: node(k), r: 6.5, fill: "var(--bg)"}), c);
+  });
+  look.from.forEach(([j], i) => {
+    const y = spread(look.from.length, i), edge = j < 0 || j >= ws.length;
+    const t = svg("text", {x: x1, y: y + 6, "text-anchor": outer, class: edge ? "word h" : "word t", ...(j === at ? {"font-weight": 700, "text-decoration": "underline"} : {})}, edge ? (j < 0 ? (en ? "(start)" : "آغاز جمله") : en ? "(end)" : "پایان جمله") : ws[j]);
+    const on = yes => { S.classList.toggle("some", yes); S.querySelectorAll(".e").forEach(g => g.classList.toggle("on", yes && g.dataset.i === String(i))); };
+    t.onpointerenter = () => on(true);
+    t.onpointerleave = () => on(false);
+    els.push(t);
+  });
+  answers.forEach((a, i) => { const y = spread(answers.length, i); els.push(svg("text", {x: x2, y: y + 2, "text-anchor": inner, class: "t"}, a.fa), svg("text", {x: x2, y: y + 24, "text-anchor": inner}, small ? pct(a.p) : `${a.la} · ${pct(a.p)}`)); });
+  for (const [tx, anchor, t] of [[X(0), inner, en ? "Words" : "واژه‌ها"], [xh, "middle", en ? "32 inner numbers" : "\u2067۳۲ عدد درونی\u2069"], [X(w), outer, en ? "Answers" : "پاسخ‌ها"]]) els.push(svg("text", {x: tx, y: 18, "text-anchor": anchor, class: "h"}, t));
+  S.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  S.setAttribute("aria-label", `${$("nettitle").textContent} ${answers.map(a => `${a.la} ${pct(a.p)}`).join(", ")}`);
+  S.replaceChildren(...els);
+}
+$("net-word").onclick = () => { kind = "word"; shown = 0; figure(); };
+$("net-ezafe").onclick = () => { kind = "ezafe"; shown = 0; figure(); };
+
+const big = n => digits(n.toLocaleString("en-US")).replace(/,/g, en ? "," : "٬");
+function facts() {
+  const mb = v => digits(v) + (en ? " MB" : " مگابایت");
+  const rows = [
+    [["Its question", "Which reading fits?"], ["سؤالش", "کدام خوانش؟"], ["Is there an ezafe?"], ["کسره‌ی اضافه هست؟"]],
+    [["Words it looks at", "6 before, 6 after"], ["واژه‌هایی که می‌بیند", "۶ تا پیش، ۶ تا پس"], ["2 before, 3 after"], ["۲ تا پیش، ۳ تا پس"]],
+    [["Inner numbers", "32"], ["عددهای درونی", "۳۲"], ["32"], ["۳۲"]],
+    [["Possible answers", "4,374 readings of 1,994 words"], ["پاسخ‌های ممکن", "۴٬۳۷۴ خوانش از ۱٬۹۹۴ واژه"], ["yes or no"], ["بله یا نه"]],
+    [["Learned numbers (weights)", big(2241494)], ["عددهای یادگرفته (وزن‌ها)", big(2241494)], [big(2097185)], [big(2097185)]],
+    [["Size", mb("2.2")], ["حجم", mb("2.2")], [mb("2.1")], [mb("2.1")]],
+    [["Training examples", big(686192)], ["مثال‌های آموزشی", big(686192)], [big(4627425)], [big(4627425)]],
+    [["Training time, on a laptop without a graphics card", "1 min 20 s"], ["زمان آموزش، روی لپ‌تاپ و بدون کارت گرافیک", "۱ دقیقه و ۲۰ ثانیه"], ["2 min 35 s"], ["۲ دقیقه و ۳۵ ثانیه"]],
+    [["Right on examples it had not seen", pct(0.946)], ["درست روی مثال‌هایی که ندیده بود", pct(0.946)], [pct(0.969)], [pct(0.969)]],
+  ];
+  $("facts").replaceChildren(...rows.map(([e1, f1, e2, f2]) => { const [n, a] = en ? e1 : f1, r = el("tr"), th = el("th", "", n); th.scope = "row"; r.append(th, el("td", "", a), el("td", "", (en ? e2 : f2)[0])); return r; }));
+}
+
+// error after each round: [training sentences, new sentences]
+const LOSS = [{keep: 2, rounds: [[0.2146, 0.1553], [0.1153, 0.1466], [0.0891, 0.1487], [0.0732, 0.1511], [0.0634, 0.1541], [0.0557, 0.1573], [0.0497, 0.1598]]}, {keep: 3, rounds: [[0.1008, 0.0863], [0.0735, 0.0825], [0.0646, 0.0814]]}];
+function curves() {
+  const names = en ? ["training", "new"] : ["آموزشی", "تازه"], word = en ? "Round" : "دور";
+  LOSS.forEach(({keep, rounds}, n) => {
+    const S = $("curve" + n), box = S.parentElement, w = S.clientWidth, h = 230, l = 40, r = 74, t = 12, b = 30;
+    if (!w) return;
+    const x = i => l + 10 + (i * (w - l - r - 10)) / 6, y = v => h - b - (v / 0.25) * (h - t - b), els = [];
+    for (const v of [0, 0.1, 0.2]) els.push(svg("line", {x1: l, x2: w - r + 10, y1: y(v), y2: y(v), stroke: "var(--line)"}), svg("text", {x: l - 8, y: y(v) + 5, "text-anchor": "end"}, digits(v.toFixed(1))));
+    rounds.forEach((_, i) => els.push(svg("text", {x: x(i), y: h - 8, "text-anchor": "middle"}, digits(i + 1))));
+    [["var(--down)", 0], ["var(--up)", 1]].forEach(([c, s]) => {
+      els.push(svg("polyline", {points: rounds.map((v, i) => `${x(i)},${y(v[s])}`).join(" "), fill: "none", stroke: c, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"}));
+      rounds.forEach((v, i) => els.push(svg("circle", {cx: x(i), cy: y(v[s]), r: 4.5, fill: c, stroke: "var(--bg)", "stroke-width": 2})));
+      const e = rounds.at(-1)[s];
+      els.push(svg("text", {x: x(rounds.length - 1) + 12, y: y(e) + (Math.abs(rounds.at(-1)[0] - rounds.at(-1)[1]) < 0.03 ? (s ? -3 : 13) : 5)}, names[s]));
+    });
+    els.push(svg("circle", {cx: x(keep - 1), cy: y(rounds[keep - 1][1]), r: 10, fill: "none", stroke: "var(--ink)", "stroke-width": 2}));
+    rounds.forEach((v, i) => {
+      const hit = svg("rect", {x: x(i) - (w - l - r) / 12, y: 0, width: (w - l - r) / 6, height: h, fill: "transparent"});
+      hit.onpointerenter = () => { box.querySelector(".tip")?.remove(); const d = el("div", "tip"); d.append(el("strong", "", `${word} ${digits(i + 1)}`), document.createElement("br"), `${names[1]}: ${digits(v[1].toFixed(3))}`, document.createElement("br"), `${names[0]}: ${digits(v[0].toFixed(3))}`); d.style.left = `${Math.min(x(i) + 12, w - 140)}px`; box.append(d); };
+      hit.onpointerleave = () => box.querySelector(".tip")?.remove();
+      els.push(hit);
+    });
+    S.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    S.setAttribute("aria-label", rounds.map((v, i) => `${word} ${i + 1}: ${names[1]} ${v[1]}, ${names[0]} ${v[0]}`).join("; "));
+    S.replaceChildren(...els);
+  });
+  const head = el("tr"), nets = en ? ["Reading", "Ezafe"] : ["خوانش", "کسره"];
+  head.append(...[word, ...nets.flatMap(a => [`${a}: ${names[1]}`, `${a}: ${names[0]}`])].map(x => el("th", "", x)));
+  $("lossh").replaceChildren(head);
+  $("losses").replaceChildren(...LOSS[0].rounds.map((v, i) => { const r = el("tr"), z = LOSS[1].rounds[i]; r.append(...[String(i + 1), v[1].toFixed(3), v[0].toFixed(3), z ? z[1].toFixed(3) : "–", z ? z[0].toFixed(3) : "–"].map(x => el("td", "", digits(x)))); return r; }));
+}
+const resized = new ResizeObserver(() => { if (last) wires(...last); curves(); });
+resized.observe($("net"));
+// the font with the rules is 1.4 MB, so it is fetched only when the figure comes near
+$("live").oninput = () => { $("liveout").textContent = $("live").value; };
+$("live").oninput();
+const near = new IntersectionObserver(x => { if (x.some(e => e.isIntersecting)) { $("fig").classList.add("near"); $("uses").classList.add("near"); near.disconnect(); } }, {rootMargin: "600px"});
+near.observe($("uses"));
+
+const all = f => lines.map(l => l.map(t => t.space || t.other || f(t)).join("")).join("\n");
+async function copy(text, done) {
+  try { await navigator.clipboard.writeText(text); say(done); } catch { say(t("blocked")); }
+}
+$("copy").onclick = () => copy(all(vowelled), t("cv"));
+$("copyl").onclick = () => copy(all(t => latin(t) || bare(t)).replace(/؟/g, "?").replace(/،/g, ",").replace(/؛/g, ";"), t("cl"));
+$("fixes").onclick = () => copy(Object.entries(state.fixes).map(([k, f]) => `${k.replaceAll("|", " | ")}  →  ${[f.pick?.join(" "), f.ez === undefined ? "" : f.ez ? "+ezafe" : "-ezafe"].filter(Boolean).join(" ")}`).join("\n"), t("cf"));
+$("undo").onclick = () => { const [k, old] = state.order.pop(); if (old) state.fixes[k] = old; else delete state.fixes[k]; save(); draw(); };
+$("text").oninput = () => { clearTimeout(timer); timer = setTimeout(() => { state.text = $("text").value; save(); draw(); }, 120); };
+document.querySelectorAll("[name=v]").forEach(r => { r.checked = r.value === state.view; r.onchange = () => { state.view = r.value; save(); draw(); }; });
+$("big").checked = state.big;
+$("big").onchange = () => { state.big = $("big").checked; save(); draw(); };
+$("text").value = state.text;
+EX.forEach(([, text], i) => { const b = el("button"); b.id = "ex" + i; b.type = "button"; b.onclick = () => { $("text").value = state.text = text; save(); draw(); }; $("ex").append(b); });
+
+function language() {
+  document.documentElement.lang = en ? "en" : "fa";
+  document.documentElement.dir = en ? "ltr" : "rtl";
+  for (const e of document.querySelectorAll("[data-en]")) { e.dataset.fa ??= e.textContent; e.textContent = en ? e.dataset.en : e.dataset.fa; }
+  for (const e of document.querySelectorAll("[data-en-label]")) { e.dataset.faLabel ??= e.ariaLabel; e.ariaLabel = en ? e.dataset.enLabel : e.dataset.faLabel; }
+  $("title").lang = en ? "en" : "fa";
+  $("lang").textContent = en ? "فارسی" : "English";
+  $("lang").lang = en ? "fa" : "en";
+  EX.forEach(([n], i) => { $("ex" + i).textContent = n[+en]; });
+  $("bars").innerHTML = BARS.map(([f, e, v]) => `<span>${en ? e : f}</span><span><b style="display:block;width:${v}%"></b></span><strong>${digits(v)}${en ? "%" : "٪"}</strong>`).join("");
+  say("");
+  facts();
+  figure();
+  curves();
+  if (!reader && $("load")) $("load").textContent = t("load");
+}
+$("lang").onclick = () => { en = !en; state.en = en; save(); history.replaceState(null, "", en ? "#en" : location.pathname); language(); draw(); };
+language();
+addEventListener("keydown", e => { if (e.key === "Escape" && open) { const b = open.b; closePanel(); b.focus(); } });
+buttons();
+
+const got = {};
+async function load(name) {
+  const r = await fetch(name);
+  if (!r.ok) throw new Error(name);
+  const rd = r.body.getReader(), bits = [];
+  for (let x; !(x = await rd.read()).done;) {
+    bits.push(x.value);
+    got[name] = (got[name] || 0) + x.value.length;
+    const l = $("load");
+    if (l) l.textContent = `${t("load")} ${digits((Object.values(got).reduce((a, b) => a + b) / 1e6).toFixed(1))} ${t("of")}`;
+  }
+  return JSON.parse(await new Blob(bits).text());
+}
+try {
+  const [words, net, endings] = await Promise.all(["words.json", "net.json", "endings.json"].map(load));
+  reader = makeReader(words, net, endings);
+  draw();
+  figure();
+} catch (e) {
+  console.error(e);
+  $("load").textContent = t("fail");
+}
+</script>
+</body>
+</html>
