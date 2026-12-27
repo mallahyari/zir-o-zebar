@@ -65,19 +65,19 @@ Zir o Zebar comes in two forms: a [page](https://mallahyari.github.io/zir-o-zeba
 
 **1. Learning from examples.** About 775,000 Persian sentences whose pronunciation was already marked. A much larger model of ours had marked about 313,000 of them, so the small networks learned partly from the big one (distillation).
 
-**2. The first network picks the reading.** For a word such as «کند» it looks at up to six words on each side, turns them into 32 numbers, and uses those to score every reading the word can have (*konad*, *kond*, *kand*). About 2.2 million weights, trained on about 690,000 examples.
+**2. The first network picks the reading.** For a word such as «کند» it looks at up to six words on each side, passes them through a hidden layer of 32 neurons (tanh), and uses those to score every reading the word can have (*konad*, *kond*, *kand*). About 2.2 million weights, trained on about 690,000 examples.
 
 **3. The second network finds the ezafe.** One question for every word: is there an ezafe here? About 2.1 million weights, trained on about 4.6 million examples.
 
 Both were trained on a laptop's processor in a few minutes. On the page they run as they are, in `docs/engine.js`. A list of about 21,000 words holds the possible readings; words that aren't in it are read from their endings, which were learned from the list too.
 
-![The reading network choosing between konad, kond and kand: words on the left, 32 inner numbers, answers on the right](docs/networks.png)
+![The reading network choosing between konad, kond and kand: words on the left, 32 hidden neurons, answers on the right](docs/networks.png)
 
 | | Reading network | Ezafe network |
 |---|---|---|
 | Question | Which reading fits? | Is there an ezafe? |
 | Words it looks at | 6 before, 6 after | 2 before, 3 after |
-| Inner numbers | 32 | 32 |
+| Hidden neurons | 32 | 32 |
 | Possible answers | 4,374 readings of 1,994 words | yes or no |
 | Weights | 2,241,494 | 2,097,185 |
 | Size, 8 bits a weight | 2.2 MB | 2.1 MB |

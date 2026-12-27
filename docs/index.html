@@ -188,9 +188,10 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
 </div>
 </figure>
 <p class="soft" data-en="Choose a network and a sentence, and touch a word to see only its lines. Everything is worked out live: the lines are the network’s real numbers. The last line is ordinary text drawn by the font.">یک شبکه و یک جمله را انتخاب کنید و روی واژه‌ها بروید تا فقط خط‌های همان واژه را ببینید. همه‌چیز همین حالا حساب می‌شود و خط‌ها عددهای واقعی شبکه‌اند. خط آخر متن ساده‌ای است که فونت کشیده است.</p>
+<p class="soft" data-en="Each circle is a hidden neuron: a number the network works out from the words of the sentence. Red is above zero and blue is below. Nobody decided what each neuron means; the network learned that by itself.">هر دایره یک نورون پنهان است: عددی که شبکه از روی واژه‌های جمله حساب می‌کند. قرمز یعنی بالای صفر و آبی یعنی زیر صفر. کسی تعیین نکرده که هر نورون چه معنایی دارد؛ شبکه خودش آن را یاد گرفته است.</p>
 <ol>
 <li><h3 data-en="Learning from examples">یاد گرفتن از مثال‌ها</h3><span data-en="We started with about 775,000 Persian sentences whose pronunciation was already marked. A much larger model of ours had marked about 313,000 of them, so the small networks learned partly from the big one. This is called distillation.">کار با حدود ۷۷۵ هزار جمله‌ی فارسی شروع شد که تلفظشان از پیش مشخص بود. حدود ۳۱۳ هزارتای آن‌ها را مدل بسیار بزرگ‌تر خودمان حرکت‌گذاری کرده بود؛ یعنی شبکه‌های کوچک بخشی از کار را از مدل بزرگ یاد گرفتند. به این کار «تقطیر» می‌گویند.</span></li>
-<li><h3 data-en="The first network picks the reading">شبکه‌ی اول خوانش را انتخاب می‌کند</h3><span data-en="For a word like کند it looks at up to six words on each side, turns them into 32 numbers, and uses those to give every known reading a score. The highest score wins. It practised on about 690,000 examples.">برای واژه‌ای مثل «کند»، تا شش واژه در هر طرف را نگاه می‌کند، آن‌ها را به ۳۲ عدد تبدیل می‌کند و با آن عددها به هر خوانش امتیاز می‌دهد. خوانشی که بیشترین امتیاز را دارد انتخاب می‌شود. این شبکه با حدود ۶۹۰ هزار مثال تمرین کرده است.</span></li>
+<li><h3 data-en="The first network picks the reading">شبکه‌ی اول خوانش را انتخاب می‌کند</h3><span data-en="For a word like کند it looks at up to six words on each side, passes them through 32 hidden neurons, and uses those to give every known reading a score. The highest score wins. It practised on about 690,000 examples.">برای واژه‌ای مثل «کند»، تا شش واژه در هر طرف را نگاه می‌کند، آن‌ها را از ۳۲ نورون پنهان می‌گذراند و با خروجی آن‌ها به هر خوانش امتیاز می‌دهد. خوانشی که بیشترین امتیاز را دارد انتخاب می‌شود. این شبکه با حدود ۶۹۰ هزار مثال تمرین کرده است.</span></li>
 <li><h3 data-en="The second network finds the ezafe">شبکه‌ی دوم کسره‌ی اضافه را پیدا می‌کند</h3><span data-en="It asks one question about every word: is there an ezafe here? For کتاب in کتاب خوب را خواندم it says 98% yes; in کتاب را خواندم, almost zero. It practised on about 4.6 million examples.">درباره‌ی هر واژه یک سؤال می‌پرسد: این‌جا کسره‌ی اضافه هست؟ برای «کتاب» در «کتاب خوب را خواندم» می‌گوید ۹۸٪ بله و در «کتاب را خواندم» تقریباً صفر. این شبکه با حدود ۴٫۶ میلیون مثال تمرین کرده است.</span></li>
 <li><h3 data-en="From the networks into the font">از شبکه به فونت</h3><span data-en="A font can't do a network's arithmetic; it can only follow fixed rules. So the networks read all the training sentences, and wherever they were steadily sure about a word beside a certain neighbour, that became a rule: after بازی, draw کند as کُنَد. When you type, the font only looks up the rule. If there is none, the word stays bare.">فونت نمی‌تواند مثل شبکه حساب کند؛ فقط قاعده‌ی ثابت را اجرا می‌کند. پس شبکه‌ها همه‌ی جمله‌های آموزشی را خواندند و هرجا درباره‌ی واژه‌ای کنار یک همسایه تقریباً همیشه مطمئن بودند، آن را به قاعده تبدیل کردیم: بعد از «بازی»، «کند» را «کُنَد» بکش. وقتی می‌نویسید، فونت فقط قاعده را پیدا می‌کند. اگر قاعده‌ای نباشد، واژه بی‌حرکت می‌ماند.</span></li>
 </ol>
@@ -363,7 +364,7 @@ function figure() {
 }
 
 let last;
-/** The network itself: words -> 32 inner numbers -> answers. Every line is a real number of the network. */
+/** The network itself: words -> 32 hidden neurons -> answers. Every line is a real number of the network. */
 function wires(...x) {
   last = x;
   const [look, ws, at, answers] = x, S = $("net"), w = S.clientWidth, h = 470;
@@ -392,7 +393,7 @@ function wires(...x) {
     els.push(t);
   });
   answers.forEach((a, i) => { const y = spread(answers.length, i); els.push(svg("text", {x: x2, y: y + 2, "text-anchor": inner, class: "t"}, a.fa), svg("text", {x: x2, y: y + 24, "text-anchor": inner}, small ? pct(a.p) : `${a.la} · ${pct(a.p)}`)); });
-  for (const [tx, anchor, t] of [[X(0), inner, en ? "Words" : "واژه‌ها"], [xh, "middle", en ? "32 inner numbers" : "\u2067۳۲ عدد درونی\u2069"], [X(w), outer, en ? "Answers" : "پاسخ‌ها"]]) els.push(svg("text", {x: tx, y: 18, "text-anchor": anchor, class: "h"}, t));
+  for (const [tx, anchor, t] of [[X(0), inner, en ? "Words" : "واژه‌ها"], [xh, "middle", en ? "32 hidden neurons" : "۳۲ نورون پنهان"], [X(w), outer, en ? "Answers" : "پاسخ‌ها"]]) els.push(svg("text", {x: tx, y: 18, "text-anchor": anchor, class: "h", ...(anchor === "middle" && !en ? {style: "direction:rtl;unicode-bidi:embed"} : {})}, t));
   S.setAttribute("viewBox", `0 0 ${w} ${h}`);
   S.setAttribute("aria-label", `${$("nettitle").textContent} ${answers.map(a => `${a.la} ${pct(a.p)}`).join(", ")}`);
   S.replaceChildren(...els);
@@ -406,7 +407,7 @@ function facts() {
   const rows = [
     [["Its question", "Which reading fits?"], ["سؤالش", "کدام خوانش؟"], ["Is there an ezafe?"], ["کسره‌ی اضافه هست؟"]],
     [["Words it looks at", "6 before, 6 after"], ["واژه‌هایی که می‌بیند", "۶ تا پیش، ۶ تا پس"], ["2 before, 3 after"], ["۲ تا پیش، ۳ تا پس"]],
-    [["Inner numbers", "32"], ["عددهای درونی", "۳۲"], ["32"], ["۳۲"]],
+    [["Hidden neurons", "32"], ["نورون‌های پنهان", "۳۲"], ["32"], ["۳۲"]],
     [["Possible answers", "4,374 readings of 1,994 words"], ["پاسخ‌های ممکن", "۴٬۳۷۴ خوانش از ۱٬۹۹۴ واژه"], ["yes or no"], ["بله یا نه"]],
     [["Learned numbers (weights)", big(2241494)], ["عددهای یادگرفته (وزن‌ها)", big(2241494)], [big(2097185)], [big(2097185)]],
     [["Size", mb("2.2")], ["حجم", mb("2.2")], [mb("2.1")], [mb("2.1")]],

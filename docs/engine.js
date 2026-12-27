@@ -96,7 +96,7 @@ export function makeReader(words, net, endings) {
   }
   const names = f => f.map(x => x[0]);
 
-  /** The inside of a network for the word at place i, for drawing it: what each word adds to the inner numbers, the numbers, and what they add to each answer. */
+  /** The inside of a network for the word at place i, for drawing it: what each word adds to the hidden neurons, their values, and what they add to each answer. */
   function look(ws, i, kind) {
     const E = (kind === "ezafe" ? Z : W).E, f = kind === "ezafe" ? ezafeClues(ws, i) : clues(ws, i), from = new Map();
     for (const [s, places] of f) for (const j of places) {
