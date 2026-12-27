@@ -4,7 +4,7 @@
 
 **متن فارسی را بگذارید و حرکت‌هایش را ببینید.** همه‌چیز در مرورگر خودتان انجام می‌شود و متن شما جایی فرستاده نمی‌شود.
 
-[امتحانش کنید](https://mallahyari.github.io/zir-o-zebar/) · [نصب فونت‌ها](#نصب-فونتها) · [English](README.md)
+[امتحانش کنید](https://mallahyari.github.io/zir-o-zebar/) · [نصب فونت‌ها](#نصب-فونت‌ها) · [English](README.md)
 
 [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-ffc629?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/mehdiyari)
 
